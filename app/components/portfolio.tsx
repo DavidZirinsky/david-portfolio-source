@@ -13,7 +13,6 @@ export default function Portfolio() {
 
   const works = [
     {
-      id: 0,
       title: "TLDW",
       category: "web",
       image: "/tldw.png",
@@ -23,8 +22,17 @@ export default function Portfolio() {
       link: "https://www.youtubetldw.com/",
       github: "https://github.com/DavidZirinsky/tldw-site",
     },
+     {
+      title: "Costco Deals",
+      category: "web",
+      image: "/97.png",
+      alt: "Screenshot of the 97cost.co site",
+      description:
+        "A simple way to surface Costco clearance deals and search warehouse inventory. Made with a React frontend, Python backend",
+      link: "https://www.97cost.co/",
+      github: "https://github.com/DavidZirinsky/costco-deals",
+    },
     {
-      id: 1,
       title: "Inflation Calculator",
       category: "web",
       image: "/inflation.png",
@@ -35,7 +43,6 @@ export default function Portfolio() {
       github: "https://github.com/DavidZirinsky/InflationCalc",
     },
     {
-      id: 2,
       title: "Coupon Clipper Extension",
       category: "web",
       image: "/couponClipper.png",
@@ -46,7 +53,6 @@ export default function Portfolio() {
       github: "https://github.com/DavidZirinsky/Coupon-Clipper",
     },
     {
-      id: 3,
       title: "YouTube Thumbnail App",
       category: "web",
       image: "/app.png",
@@ -57,7 +63,6 @@ export default function Portfolio() {
       github: "https://github.com/DavidZirinsky/youtube-thumbnail-app",
     },
     {
-      id: 4,
       title: "gbtRecipes",
       category: "android",
       image: "/gbtRecipes.png",
@@ -68,7 +73,6 @@ export default function Portfolio() {
       github: "https://github.com/DavidZirinsky/gbtRecipies",
     },
     {
-      id: 5,
       title: "Pocket Accountant",
       category: "android",
       image: "/pocket.png",
@@ -78,7 +82,6 @@ export default function Portfolio() {
       link: "https://play.google.com/store/apps/details?id=com.DavidZirinsky.PocketAccountant&hl=en",
     },
     {
-      id: 6,
       title: "Beer 30",
       category: "android",
       image: "/beer30.png",
@@ -88,7 +91,6 @@ export default function Portfolio() {
       link: "https://play.google.com/store/apps/details?id=rapidrabbitsoftware.beer30&hl=en",
     },
     {
-      id: 7,
       title: "Custom Ad Alternative",
       category: "other",
       image: "/screenshot.png",
@@ -98,7 +100,6 @@ export default function Portfolio() {
       github: "https://github.com/DavidZirinsky/Custom-Ad",
     },
     {
-      id: 8,
       title: "tl;dw",
       category: "other",
       image: "/pypi.svg",
@@ -136,7 +137,7 @@ export default function Portfolio() {
           <AnimatePresence>
             {filteredWorks.map((work) => (
               <motion.div
-                key={work.id}
+                key={work.title}
                 layout
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
