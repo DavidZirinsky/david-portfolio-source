@@ -9,7 +9,7 @@ import { PlayCircle, Rocket, Github } from "lucide-react";
 export default function Portfolio() {
   const [selectedCategory, setSelectedCategory] = useState("all");
 
-  const categories = ["all", "web", "android", "other"];
+  const categories = ["all", "web", "android", "libraries"];
 
   const works = [
     {
@@ -92,7 +92,7 @@ export default function Portfolio() {
     },
     {
       title: "Custom Ad Alternative",
-      category: "other",
+      category: "libraries",
       image: "/screenshot.png",
       alt: "Code snippet demonstrating a custom ad alternative",
       description: "Alternative to Google's Admob for better app monetization",
@@ -101,7 +101,7 @@ export default function Portfolio() {
     },
     {
       title: "tl;dw",
-      category: "other",
+      category: "libraries",
       image: "/pypi.svg",
       alt: "Logo of the tl;dw Python package on PyPI",
       description:
@@ -164,7 +164,7 @@ export default function Portfolio() {
 
                         <div className="flex flex-col gap-3 w-full max-w-[200px]">
                           {/* Only show the "Get It On Google Play" or "See It For Yourself" button for android, web, or pypi categories */}
-                          {(work.category !== "other" ||
+                          {(work.category !== "libraries" ||
                             work.title === "tl;dw") && (
                             <a
                               href={work.link}
