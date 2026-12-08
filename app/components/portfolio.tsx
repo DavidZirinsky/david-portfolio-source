@@ -13,6 +13,15 @@ export default function Portfolio() {
 
   const works = [
     {
+      title: "ChurnBoard",
+      category: "web",
+      image: "/churnboard.png",
+      alt: "ChurnBoard logo",
+      description:
+        "Track bank bonuses and credit card sign-up bonuses for your whole household: safe-to-close dates, account velocity, and tax totals. Made with a React, Python, and Postgres database",
+      link: "https://www.churnboard.app/",
+    },
+    {
       title: "TLDW",
       category: "web",
       image: "/tldw.png",
@@ -51,16 +60,6 @@ export default function Portfolio() {
         "A Chrome and Firefox extension that lets users clip the first 250 digital coupons at King Soopers",
       link: "https://www.kingsooperscoupons.com/",
       github: "https://github.com/DavidZirinsky/Coupon-Clipper",
-    },
-    {
-      title: "YouTube Thumbnail App",
-      category: "web",
-      image: "/app.png",
-      alt: "Screenshot of the YouTube Thumbnail web application",
-      description:
-        "Simple React webpage to get high definition thumbnails of YouTube videos",
-      link: "http://davidzirinsky.com/youtube/",
-      github: "https://github.com/DavidZirinsky/youtube-thumbnail-app",
     },
     {
       title: "gbtRecipes",

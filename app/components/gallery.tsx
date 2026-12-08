@@ -11,22 +11,21 @@ export default function Gallery() {
 
   const projects = [
     {
-      src: "/couponClipper.png",
-      alt: "Coupon Clipper Extension",
-      title: "Coupon Clipper Extension",
+      src: "/churnboard-logo.png",
+      alt: "ChurnBoard logo",
+      title: "ChurnBoard",
       description:
-        "A Chrome and Firefox extension that lets users clip the first 250 digital coupons at King Soopers",
-      link: "https://www.kingsooperscoupons.com/",
-      github: "https://github.com/DavidZirinsky/Coupon-Clipper",
+        "Track bank bonuses and credit card sign-up bonuses for your whole household: safe-to-close dates, 5/24 velocity, and tax totals. Made with a React frontend, Python backend, and Postgres database",
+      link: "https://www.churnboard.app/",
     },
     {
-      src: "/inflation.png",
-      alt: "Inflation Calculator",
-      title: "Inflation Calculator",
+      src: "/tldw-logo.png",
+      alt: "TLDW logo",
+      title: "TLDW",
       description:
-        "This project brings together my expertise in economics and computer science to build a practical, user-friendly tool. It's a true full-stack inflation calculator with a React frontend, a Python backend, hosted on an AWS Lambda managed via Terraform.",
-      link: "https://davidzirinsky.com/inflation/",
-      github: "https://github.com/DavidZirinsky/InflationCalc",
+        "Get an AI powered summary of a youtube video in seconds. Made with a React frontend, Python backend",
+      link: "https://www.youtubetldw.com/",
+      github: "https://github.com/DavidZirinsky/tldw-site",
     },
   ];
 
@@ -45,48 +44,36 @@ export default function Gallery() {
           {projects.map((project, index) => (
             <motion.div
               key={index}
-              className="group relative overflow-hidden rounded-lg"
+              className="group flex flex-col overflow-hidden rounded-lg border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800 shadow-lg shadow-purple-900/10"
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.8, delay: index * 0.2 }}
             >
-              <div className="aspect-[16/9] overflow-hidden bg-zinc-800">
+              {/* Logo panel: the logo is sized to the panel, so logos of any shape sit at a similar weight */}
+              <div className="relative aspect-[2/1] overflow-hidden border-b border-zinc-800 bg-gradient-to-br from-zinc-800 to-zinc-900">
                 <img
                   src={project.src || "/placeholder.svg"}
                   alt={project.alt}
-                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                  className="absolute inset-0 m-auto h-[80%] w-[75%] object-contain transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 
-              {/* Always visible bottom overlay with title and description */}
-              <div className="absolute inset-0 flex flex-col items-start justify-end bg-gradient-to-t from-black/80 to-transparent p-6 opacity-100 transition-opacity duration-300 group-hover:opacity-0">
+              <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl font-semibold text-white">
                   {project.title}
                 </h3>
                 <p className="mt-2 text-sm text-gray-300">
                   {project.description}
                 </p>
-              </div>
 
-              {/* Hover overlay with centered content and buttons */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-black/90 via-black/85 to-zinc-900/90 backdrop-blur-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100 p-3 sm:p-4 md:p-6 overflow-y-auto">
-                <div className="max-w-full">
-                  <h3 className="text-lg sm:text-xl font-semibold text-white mb-1 sm:mb-2 text-center">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-300 mb-3 sm:mb-4 md:mb-6 text-center max-h-24 sm:max-h-32 overflow-y-auto">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-2 sm:gap-3 w-full max-w-[180px] sm:max-w-[200px]">
+                <div className="mt-auto flex flex-wrap gap-3 pt-6">
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1 sm:gap-2 bg-gradient-to-r from-purple-700 to-purple-600 hover:from-purple-600 hover:to-purple-500 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm transition-all duration-300 w-full shadow-md shadow-purple-900/20"
+                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-purple-700 to-purple-600 hover:from-purple-600 hover:to-purple-500 text-white px-4 py-2 rounded-md text-sm transition-all duration-300 shadow-md shadow-purple-900/20"
                   >
-                    <Rocket className="h-3 w-3 sm:h-4 sm:w-4" />
+                    <Rocket className="h-4 w-4" />
                     <span>See It For Yourself</span>
                   </a>
 
@@ -95,9 +82,9 @@ export default function Gallery() {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1 sm:gap-2 bg-gradient-to-r from-zinc-800 to-zinc-700 hover:from-zinc-700 hover:to-zinc-600 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm transition-all duration-300 w-full shadow-md"
+                      className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-zinc-800 to-zinc-700 hover:from-zinc-700 hover:to-zinc-600 text-white px-4 py-2 rounded-md text-sm transition-all duration-300 shadow-md"
                     >
-                      <Github className="h-3 w-3 sm:h-4 sm:w-4" />
+                      <Github className="h-4 w-4" />
                       <span>Source Code</span>
                     </a>
                   )}
